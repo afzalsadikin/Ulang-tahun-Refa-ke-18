@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galeri 📸</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  position:relative;
+  overflow-x:hidden;
+
+  background: url("download.jfif") center center / cover no-repeat fixed;
+}
+
+/* overlay */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(3px);
+  z-index:1;
+}
+
+/* CARD */
+.card{
+  position:relative;
+  z-index:10;
+  background:white;
+  padding:40px;
+  border-radius:30px;
+  text-align:center;
+  max-width:950px;
+  width:100%;
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+h1{
+  color:#ff69b4;
+  margin-bottom:10px;
+}
+
+p{
+  color:#444;
+  margin-bottom:25px;
+}
+
+/* GALLERY GRID */
+.gallery{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:15px;
+  margin-bottom:30px;
+}
+
+.gallery img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  border-radius:20px;
+  transition:0.3s;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.gallery img:hover{
+  transform:scale(1.05);
+}
+
+/* NAV BUTTON WRAPPER */
+.nav{
+  margin-top:10px;
+}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  margin:10px;
+  padding:12px 28px;
+  background:#ff69b4;
+  color:white;
+  text-decoration:none;
+  border-radius:30px;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+  background:#ff1493;
+}
+
+/* RESPONSIVE */
+@media (max-width:700px){
+  .gallery{
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gallery img{
+    height:200px;
+  }
+}
+
+/* FLOAT EMOJI */
+.float{
+  position:fixed;
+  bottom:-40px;
+  font-size:24px;
+  animation: naik linear forwards;
+  pointer-events:none;
+  z-index:5;
+}
+
+@keyframes naik{
+  from{
+    transform: translateY(0) scale(1);
+    opacity:1;
+  }
+  to{
+    transform: translateY(-120vh) scale(1.5);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>REMEMBER WHO YOU AREEE 📸</h1>
+  <p>Liatt betapa cepetnya kamu tumbuhh, gapunya foto kecil :(</p>
+
+  <div class="gallery">
+    <img src="images/foto1.jpg">
+    <img src="images/foto2.jpg">
+    <img src="images/foto3.jpg">
+    <img src="images/foto4.jpg">
+    <img src="images/foto5.jpg">
+    <img src="images/foto6.jpg">
+  </div>
+
+  <div class="nav">
+    <a class="btn" href="surat.html">⬅ BALIK</a>
+    <a class="btn" href="surprise.html">LANJUTT ➜</a>
+  </div>
+</div>
+
+<script>
+function createBubble(){
+  const bubble = document.createElement("div");
+  bubble.className = "float";
+
+  const emojis = ["💖","💕","💗","💘","✨","🌸","💞","🎀"];
+  bubble.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+
+  bubble.style.left = Math.random()*100 + "vw";
+  bubble.style.animationDuration = (5 + Math.random()*3) + "s";
+
+  document.body.appendChild(bubble);
+
+  setTimeout(() => {
+    bubble.remove();
+  }, 8000);
+}
+
+setInterval(createBubble, 300);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Ending</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #1e1e2f, #3a3a6a, #6a4c93, #2c3e50);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.1);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(255,255,255,0.2);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.7);
+        }
+
+        p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: white;
+            color: #1e1e2f;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            background: #ffd369;
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Partikel Bintang */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://i.imgur.com/7b1q3yK.png');
+            background-size: cover;
+            opacity: 0.2;
+            animation: moveStars 60s linear infinite;
+        }
+
+        @keyframes moveStars {
+            from { background-position: 0 0; }
+            to { background-position: 10000px 5000px; }
+        }
+    </style>
+
+    <script>
+        setTimeout(function(){
+            window.location.href = "index.html";
+        }, 5000);
+    </script>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+    <h1>✨ BYEE SAYANGG SEE YOUU ✨</h1>
+    <p>Web nya udah beress, hehee maaf cuman seginii.</p>
+    <p>kaloo masi disini, 5 detik lagii kamu harus baca ulangg hahahaha...</p>
+    <a href="index.html">Kembali Sekarang</a>
+</div>
+
+</body>
+</html>

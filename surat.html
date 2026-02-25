@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surat 💌</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  position:relative;
+  overflow:hidden;
+
+  background: url("download.jfif") center center / cover no-repeat fixed;
+}
+
+/* overlay */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(3px);
+  z-index:0;
+}
+
+/* CARD */
+.card{
+  position:relative;
+  z-index:10;
+  background:white;
+  padding:40px;
+  border-radius:30px;
+  max-width:760px;
+  width:100%;
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+h1{
+  color:#ff69b4;
+  margin-bottom:15px;
+  text-align:center;
+}
+
+p{
+  color:#444;
+  line-height:1.8;
+  margin-bottom:16px;
+  font-size:15.5px;
+}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  margin:10px 8px 0;
+  padding:12px 25px;
+  background:#ff69b4;
+  color:white;
+  text-decoration:none;
+  border-radius:30px;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+}
+
+.nav{
+  margin-top:10px;
+}
+
+.hint{
+  margin-top:15px;
+  font-size:12px;
+  opacity:0.6;
+  text-align:center;
+}
+
+/* FLOAT EMOJI */
+.float{
+  position:fixed;
+  bottom:-40px;
+  font-size:24px;
+  animation: naik linear forwards;
+  pointer-events:none;
+  z-index:5;
+}
+
+@keyframes naik{
+  from{
+    transform: translateY(0) scale(1);
+    opacity:1;
+  }
+  to{
+    transform: translateY(-120vh) scale(1.5);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Surat kecil buat kamu 💌</h1>
+
+  <p>
+    SELAMAT ULANG TAHUN SAYANGG, BARAKALLAH FII UMRIKK, HAPPY BEDEEYYYYY
+    semoga kamu sehat selaluu, bahagia, dan tercapai mimpinyaa.
+  </p>
+
+  <p>
+    Udah legal gini rencananya mau apa? hahahahaha yaa berkarir gasihh
+    Umur bertambah otomatis beban bertambah, pasti hidup kamu jadi lebih beratt
+    BUTTT gapapaa, kan ada AKUU HAUHAUHAUHAHUA.
+  </p>
+
+  <p>
+    Akuu belii digicam itu karena aku pikir kamu bakal sukaa, dan kamu pernah bilang
+    kamuu tuu mauu digicam, kapan bilangnya? waktu kita mau potobuttt
+    andai aku bisa ngasih lebih, aku mauu, bahkan digicam nya aja belum tentu baguss
+    tapii aku harapp kamu sukakkk, mulai sekarang hal hal yang kamu suka bisa jadii
+    abadii lewat fotooo, jadi momen momennya bisa ditangkepp dehhh, gakan sesusah aku
+    nangkep hati kamuu wleeee
+  </p>
+
+  <p>
+    hehehee, jadii Selamat ulang tahun sayanggg 🎈
+    Kalo suka sama hadiah nyaa, bayarr, bayar pakee apa? liat aja pask ketemuu
+  </p>
+
+  <div class="nav">
+    <a class="btn" href="index.html">⬅ Mau baca lagi?</a>
+    <a class="btn" href="galeri.html">LANJUTT OII ➜</a>
+  </div>
+
+  <div class="hint">
+    (BELUM BERES JANGAN DULU DI CLOSE 😄)
+  </div>
+</div>
+
+<script>
+function createBubble(){
+  const bubble = document.createElement("div");
+  bubble.className = "float";
+
+  const emojis = ["💖","💕","💗","💘","✨","🌸","💞"];
+  bubble.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+
+  bubble.style.left = Math.random()*100 + "vw";
+  bubble.style.animationDuration = (5 + Math.random()*3) + "s";
+
+  document.body.appendChild(bubble);
+
+  setTimeout(() => {
+    bubble.remove();
+  }, 8000);
+}
+
+setInterval(createBubble, 300);
+</script>
+
+</body>
+</html>

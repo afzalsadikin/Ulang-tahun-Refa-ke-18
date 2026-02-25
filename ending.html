@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 🎉</title>
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color:white;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      overflow:hidden;
+    }
+    .card{
+      max-width:720px;
+      width:100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius:24px;
+      padding:28px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.35);
+      backdrop-filter: blur(10px);
+      text-align:center;
+      position: relative;
+      z-index: 2;
+    }
+    h1{ margin:0 0 10px; font-size:28px; }
+    p{ line-height:1.8; opacity:0.95; font-size:15.5px; }
+    .btn{
+      display:inline-block;
+      margin-top:16px;
+      text-decoration:none;
+      border-radius:999px;
+      padding:12px 18px;
+      font-size:14px;
+      background:white;
+      color:#0f172a;
+      font-weight:800;
+    }
+    .btn:hover{ opacity:0.9; }
+    .small{ margin-top:14px; font-size:12px; opacity:0.7; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Happy Birthday 🎉</h1>
+
+    <p>
+      Semoga kamu selalu dikelilingi hal-hal baik.  
+      Semoga kamu makin bahagia, makin kuat, dan makin bersinar.
+    </p>
+
+    <p>
+      Dari aku… yang diam-diam peduli 😄
+    </p>
+
+    <a class="btn" href="index.html">Ulang dari awal ↺</a>
+
+    <div class="small">
+      (kalau kamu senyum sekarang, berarti misiku sukses)
+    </div>
+  </div>
+
+  <script>
+    // auto confetti saat halaman kebuka
+    confettiBoom();
+
+    function confettiBoom() {
+      for (let i = 0; i < 160; i++) {
+        const c = document.createElement("div");
+        c.style.position = "fixed";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.top = "-10px";
+        c.style.width = "8px";
+        c.style.height = "14px";
+        c.style.opacity = 0.9;
+        c.style.borderRadius = "3px";
+        c.style.background = `hsl(${Math.random() * 360}, 90%, 60%)`;
+        c.style.transform = `rotate(${Math.random() * 360}deg)`;
+        c.style.zIndex = 1;
+
+        document.body.appendChild(c);
+
+        const fall = c.animate(
+          [
+            { transform: c.style.transform, top: "-10px" },
+            { transform: `rotate(${Math.random() * 720}deg)`, top: "110vh" }
+          ],
+          {
+            duration: 2200 + Math.random() * 1400,
+            easing: "cubic-bezier(.15,.7,.2,1)"
+          }
+        );
+
+        fall.onfinish = () => c.remove();
+      }
+    }
+  </script>
+</body>
+</html>

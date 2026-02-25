@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun 🎈</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* PAGE TRANSITION BASE */
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  position:relative;
+  overflow:hidden;
+
+  background: url("download.jfif") center center / cover no-repeat fixed;
+
+  opacity:0;
+  transform:scale(1.02);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+body.loaded{
+  opacity:1;
+  transform:scale(1);
+}
+
+body.fade-out{
+  opacity:0;
+  transform:scale(0.98);
+}
+
+/* overlay */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(3px);
+  z-index:1;
+}
+
+/* CARD */
+.card{
+  position:relative;
+  z-index:10;
+  background:white;
+  padding:40px;
+  border-radius:30px;
+  text-align:center;
+  max-width:700px;
+  width:100%;
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+h1{
+  color:#ff69b4;
+  margin-bottom:15px;
+}
+
+p{
+  color:#444;
+  line-height:1.7;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:12px 25px;
+  background:#ff69b4;
+  color:white;
+  text-decoration:none;
+  border-radius:30px;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+  background:#ff1493;
+}
+
+/* FLOAT EMOJI */
+.float{
+  position:fixed;
+  bottom:-40px;
+  font-size:24px;
+  animation: naik linear forwards;
+  pointer-events:none;
+  z-index:5;
+}
+
+@keyframes naik{
+  from{
+    transform: translateY(0) scale(1);
+    opacity:1;
+  }
+  to{
+    transform: translateY(-120vh) scale(1.5);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Halooo sayangg🎉</h1>
+  <p>
+    Apanii, kamu udah buka link nya berarti yakk? <br>
+    penasaran gakkk?  
+    kalo iyaa pencett GASS!! 😄
+  </p>
+  <a class="btn" href="cerita1.html">GASS!! ➜</a>
+</div>
+
+<script>
+/* FADE IN saat halaman kebuka */
+window.addEventListener("load", () => {
+  document.body.classList.add("loaded");
+});
+
+/* FADE OUT saat klik link */
+document.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", function(e){
+    const target = this.getAttribute("href");
+
+    if(target && !target.startsWith("#")){
+      e.preventDefault();
+      document.body.classList.add("fade-out");
+
+      setTimeout(() => {
+        window.location.href = target;
+      }, 500);
+    }
+  });
+});
+
+/* BUBBLE EMOJI */
+function createBubble(){
+  const bubble = document.createElement("div");
+  bubble.className = "float";
+
+  const emojis = ["💖","💕","💗","💘","✨","🌸","💞","🎀"];
+  bubble.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+
+  bubble.style.left = Math.random()*100 + "vw";
+  bubble.style.animationDuration = (5 + Math.random()*3) + "s";
+
+  document.body.appendChild(bubble);
+
+  setTimeout(() => {
+    bubble.remove();
+  }, 8000);
+}
+
+setInterval(createBubble, 300);
+</script>
+
+</body>
+</html>
